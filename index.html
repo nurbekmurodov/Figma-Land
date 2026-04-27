@@ -1,0 +1,1010 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Figma Land</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+    --accent: #5b5bd6;
+    --accent2: #4f4fc4;
+    --border: #2a2a2a;
+    --card: #181818;
+  }
+ 
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+ 
+  a { text-decoration: none; color: inherit; }
+ 
+  /* ===== NAV ===== */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+ 
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .nav-logo span { color: var(--accent); }
+ 
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-links li a:hover { color: #fff; }
+ 
+  .btn-login {
+    padding: 7px 22px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    background: transparent;
+    transition: .2s;
+  }
+  .btn-login:hover { background: #222; }
+ 
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 90px 20px 60px;
+    background: radial-gradient(ellipse at 50% 0%, #1e1a4a 0%, transparent 60%), var(--bg);
+  }
+ 
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+ 
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 360px;
+    margin: 0 auto 36px;
+  }
+ 
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+ 
+  .btn-primary {
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+ 
+  .btn-outline {
+    padding: 12px 28px;
+    background: transparent;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #555;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .btn-outline:hover { background: #222; }
+ 
+  .hero-image {
+    margin: 60px auto 0;
+    max-width: 800px;
+    perspective: 1000px;
+  }
+ 
+  .hero-screens {
+    display: flex;
+    gap: 16px;
+    transform: rotateX(18deg) rotateY(-8deg) rotateZ(4deg);
+    transform-style: preserve-3d;
+    justify-content: center;
+  }
+ 
+  .screen-card {
+    background: #1c1c2e;
+    border: 1px solid #2a2a4a;
+    border-radius: 10px;
+    width: 220px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    flex-shrink: 0;
+  }
+ 
+  .screen-inner {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+  }
+ 
+  .screen-bar {
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    background: #333;
+  }
+ 
+  .screen-bar.accent { background: var(--accent); width: 60%; }
+  .screen-bar.green { background: #3dd68c; width: 45%; }
+  .screen-bar.pink { background: #e05a9b; width: 35%; }
+ 
+  .screen-dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #e05a9b; }
+  .dot.g { background: #3dd68c; }
+  .dot.b { background: #5b8dee; }
+ 
+  .screen-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .sline {
+    height: 4px;
+    border-radius: 2px;
+    background: #333;
+  }
+  .sline:nth-child(1) { width: 80%; }
+  .sline:nth-child(2) { width: 60%; }
+  .sline:nth-child(3) { width: 70%; }
+ 
+  /* ===== SECTION WRAPPER ===== */
+  section { padding: 80px 60px; }
+ 
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+ 
+  /* ===== FEATURES ===== */
+  .features { background: var(--bg); }
+ 
+  .features-layout {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+ 
+  .features-screen {
+    flex: 1;
+    min-width: 280px;
+    background: #181824;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+ 
+  .feat-screen-header {
+    background: #222233;
+    padding: 10px 14px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .feat-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .feat-dot.r { background: #ff5f57; }
+  .feat-dot.y { background: #ffbd2e; }
+  .feat-dot.g { background: #28c840; }
+ 
+  .feat-screen-body { padding: 16px; }
+ 
+  .feat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #252535;
+  }
+  .feat-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .feat-text-block { flex: 1; }
+  .feat-name { font-size: 11px; font-weight: 500; color: #fff; }
+  .feat-sub { font-size: 9px; color: var(--muted); }
+  .feat-badge {
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .feat-badge.green { background: #1a3a2a; color: #3dd68c; }
+  .feat-badge.accent { background: #2a1a5a; color: #9b8df7; }
+ 
+  .feat-stat {
+    margin-top: 14px;
+    background: #222233;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .feat-stat-num { font-size: 22px; font-weight: 700; color: #fff; }
+  .feat-stat-label { font-size: 10px; color: var(--muted); }
+  .feat-mini-chart {
+    margin-top: 8px;
+    height: 40px;
+    background: linear-gradient(135deg, #1a0a2e, #2a1a5a);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .feat-mini-chart::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #e05a9b);
+  }
+ 
+  .features-list { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 28px; }
+ 
+  .feat-item { display: flex; gap: 16px; align-items: flex-start; }
+ 
+  .feat-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: #1e1e3a;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+ 
+  .feat-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .feat-item p { font-size: 12px; color: var(--muted); }
+ 
+  /* ===== CONTENTS ===== */
+  .contents { background: var(--bg); }
+ 
+  .contents-cards {
+    display: flex;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+ 
+  .content-card {
+    background: #f5f5f5;
+    color: #111;
+    border-radius: 12px;
+    padding: 30px 28px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+ 
+  .content-card.dark {
+    background: #1a1a2e;
+    color: #fff;
+  }
+ 
+  .content-card h3 { font-size: 18px; font-weight: 600; }
+  .content-card p { font-size: 12px; color: #666; }
+  .content-card.dark p { color: var(--muted); }
+ 
+  .content-card .btn-primary { align-self: flex-start; }
+ 
+  .content-card-screen {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 120px;
+    margin-top: 10px;
+  }
+ 
+  .content-card.dark .content-card-screen {
+    background: #11112a;
+    border-color: #2a2a4a;
+  }
+ 
+  .ccs-header {
+    background: #f0f0f0;
+    padding: 6px 10px;
+    display: flex;
+    gap: 4px;
+  }
+  .content-card.dark .ccs-header { background: #222233; }
+ 
+  .ccs-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; }
+  .content-card.dark .ccs-dot { background: #444; }
+ 
+  .ccs-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .ccs-line { height: 3px; border-radius: 2px; background: #e0e0e0; }
+  .content-card.dark .ccs-line { background: #333; }
+  .ccs-line:nth-child(1) { width: 90%; }
+  .ccs-line:nth-child(2) { width: 70%; background: var(--accent); }
+  .ccs-line:nth-child(3) { width: 80%; }
+ 
+  /* ===== GALLERY ===== */
+  .gallery { background: var(--bg); }
+ 
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 860px;
+    margin: 0 auto 24px;
+  }
+ 
+  .gallery-grid .row2 {
+    grid-column: span 1;
+  }
+ 
+  .gallery-second {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+ 
+  .gal-item {
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #222;
+    position: relative;
+  }
+ 
+  .gal-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+  }
+ 
+  .gal-item:hover img { transform: scale(1.05); }
+ 
+  /* placeholder images using CSS patterns */
+  .gal-drone { background: linear-gradient(135deg, #f5f5f5, #e0e0e0); }
+  .gal-tablet { background: linear-gradient(135deg, #1a8a6a, #0d6a4a); }
+  .gal-office { background: linear-gradient(135deg, #3a5a8a, #1a3a6a); }
+  .gal-screen { background: linear-gradient(135deg, #2a2a2a, #0a0a0a); }
+  .gal-code { background: linear-gradient(135deg, #1a1a2a, #0a0a18); }
+  .gal-laptop { background: linear-gradient(135deg, #8a6a2a, #5a4a1a); }
+  .gal-camera { background: linear-gradient(135deg, #2a2a2a, #111); }
+ 
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    opacity: 0.5;
+  }
+ 
+  .see-more-wrap { text-align: center; margin-top: 30px; }
+ 
+  .btn-see-more {
+    padding: 10px 30px;
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .btn-see-more:hover { background: #222; }
+ 
+  /* ===== PARTNERS ===== */
+  .partners { background: var(--bg); padding: 60px 60px; }
+ 
+  .partners-logos {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+ 
+  .partner-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .partner-logo:hover { transform: scale(1.1); }
+ 
+  .logo-apple { background: linear-gradient(135deg, #007aff, #0055cc); }
+  .logo-tree { background: linear-gradient(135deg, #5cb85c, #3a8a3a); }
+  .logo-android { background: linear-gradient(135deg, #a4c639, #7a9a1a); }
+  .logo-mountain { background: linear-gradient(135deg, #2ecc71, #1a9a4a); }
+  .logo-airbnb { background: linear-gradient(135deg, #ff5a5f, #cc2a2f); }
+  .logo-ibm { background: #1f70c1; font-size: 13px; font-weight: 900; letter-spacing: 1px; color: #fff; width: auto; padding: 0 14px; border-radius: 4px; height: 36px; }
+ 
+  .all-partners-wrap { text-align: center; }
+ 
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--bg); }
+ 
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+ 
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+ 
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+ 
+  .testi-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+ 
+  .av1 { background: linear-gradient(135deg, #e05a9b, #a02060); }
+  .av2 { background: linear-gradient(135deg, #5b8dee, #3a60cc); }
+  .av3 { background: linear-gradient(135deg, #3dd68c, #1a8a4a); }
+  .av4 { background: linear-gradient(135deg, #f5a623, #cc7a10); }
+ 
+  .testi-name { font-size: 13px; font-weight: 600; }
+  .testi-role { font-size: 11px; color: var(--muted); }
+  .testi-text { font-size: 12px; color: var(--muted); line-height: 1.7; }
+ 
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background: var(--bg);
+    padding: 0 60px 80px;
+  }
+ 
+  .cta-inner {
+    background: #1a1a2e;
+    border-radius: 16px;
+    padding: 60px 60px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+ 
+  .cta-text { flex: 1; min-width: 220px; }
+  .cta-text h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+ 
+  .cta-screen-preview {
+    flex: 1;
+    min-width: 250px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    height: 180px;
+  }
+ 
+  .csp-nav {
+    background: #f5f5f5;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e0e0e0;
+  }
+ 
+  .csp-logo { font-size: 10px; font-weight: 700; color: #333; }
+  .csp-links { display: flex; gap: 10px; }
+  .csp-link { width: 24px; height: 6px; background: #ddd; border-radius: 3px; }
+  .csp-btn { width: 40px; height: 16px; background: var(--accent); border-radius: 8px; }
+ 
+  .csp-body { padding: 20px 20px; }
+  .csp-h { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 6px; }
+  .csp-p { font-size: 9px; color: #777; margin-bottom: 12px; }
+  .csp-mini-btns { display: flex; gap: 6px; }
+  .csp-mbtn { height: 18px; border-radius: 9px; }
+  .csp-mbtn.primary { width: 50px; background: var(--accent); }
+  .csp-mbtn.outline { width: 40px; background: transparent; border: 1px solid #ccc; }
+ 
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 50px 60px 30px;
+  }
+ 
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto 40px;
+  }
+ 
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+ 
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { font-size: 12px; color: var(--muted); transition: .2s; }
+  .footer-col ul li a:hover { color: #fff; }
+ 
+  .footer-bottom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+ 
+  .footer-contact { display: flex; flex-direction: column; gap: 8px; }
+  .footer-contact-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+  .footer-contact-icon { width: 32px; height: 32px; border-radius: 8px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+ 
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #222;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: .2s;
+    cursor: pointer;
+  }
+  .social-btn:hover { background: var(--accent); }
+ 
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .features-layout { flex-direction: column; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-second { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-inner { padding: 40px 28px; }
+    .cta-banner { padding: 0 20px 60px; }
+    .footer-bottom { flex-direction: column; }
+    footer { padding: 40px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>FIGMA</span> LAND</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Product</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="btn-login">Login</button>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <h1>Work at the speed of thought</h1>
+  <p>Most calendars are designed for teams. Slate is designed for freelancers who want a simple way to plan their schedule.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Try For Free</button>
+    <button class="btn-outline">Learn More</button>
+  </div>
+  <div class="hero-image">
+    <div class="hero-screens">
+      <div class="screen-card" style="transform: translateZ(20px) translateX(20px)">
+        <div class="screen-inner">
+          <div class="screen-dots"><div class="dot r"></div><div class="dot g"></div><div class="dot b"></div></div>
+          <div class="screen-bar accent"></div>
+          <div class="screen-lines">
+            <div class="sline"></div><div class="sline"></div><div class="sline"></div>
+          </div>
+          <div style="height:40px;margin-top:10px;background:linear-gradient(135deg,#1a1a3a,#2a2a5a);border-radius:4px;"></div>
+        </div>
+      </div>
+      <div class="screen-card" style="width:280px;height:180px;transform: translateZ(40px)">
+        <div class="screen-inner">
+          <div class="feat-screen-header">
+            <div class="feat-dot r"></div><div class="feat-dot y"></div><div class="feat-dot g"></div>
+          </div>
+          <div style="padding:10px;">
+            <div class="screen-bar green" style="margin-bottom:6px;"></div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div class="sline" style="height:3px;width:100%"></div>
+              <div class="sline" style="height:3px;width:80%"></div>
+              <div class="sline" style="height:3px;width:90%;background:var(--accent)"></div>
+            </div>
+            <div style="height:50px;margin-top:10px;background:linear-gradient(90deg,#1a1a3a,#2a1a5a);border-radius:4px;position:relative;overflow:hidden;">
+              <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),#e05a9b)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-card" style="transform: translateZ(20px) translateX(-20px)">
+        <div class="screen-inner">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="screen-bar" style="background:#3dd68c;width:50%"></div>
+            <div class="screen-bar" style="background:var(--accent);width:70%"></div>
+            <div class="screen-bar" style="background:#e05a9b;width:40%"></div>
+            <div class="screen-bar" style="width:80%"></div>
+            <div class="screen-bar" style="width:60%"></div>
+            <div class="screen-bar" style="width:90%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-header">
+    <h2>Features</h2>
+    <p>Most calendars are designed for teams. Slate is designed for freelancers who want a simple way to plan their schedule.</p>
+  </div>
+  <div class="features-layout">
+    <div class="features-screen">
+      <div class="feat-screen-header">
+        <div class="feat-dot r"></div><div class="feat-dot y"></div><div class="feat-dot g"></div>
+      </div>
+      <div class="feat-screen-body">
+        <div class="feat-row">
+          <div class="feat-avatar" style="background:linear-gradient(135deg,#e05a9b,#a02060);width:28px;height:28px;border-radius:50%;"></div>
+          <div class="feat-text-block"><div class="feat-name">Alice Johnson</div><div class="feat-sub">UX Designer</div></div>
+          <span class="feat-badge green">Active</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-avatar" style="background:linear-gradient(135deg,#5b8dee,#3a60cc);width:28px;height:28px;border-radius:50%;"></div>
+          <div class="feat-text-block"><div class="feat-name">Mark Williams</div><div class="feat-sub">Developer</div></div>
+          <span class="feat-badge accent">Busy</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-avatar" style="background:linear-gradient(135deg,#3dd68c,#1a8a4a);width:28px;height:28px;border-radius:50%;"></div>
+          <div class="feat-text-block"><div class="feat-name">Sarah Chen</div><div class="feat-sub">Manager</div></div>
+          <span class="feat-badge green">Active</span>
+        </div>
+        <div class="feat-stat">
+          <div class="feat-stat-num">68%</div>
+          <div class="feat-stat-label">Dashboard analytics</div>
+          <div class="feat-mini-chart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="features-list">
+      <div class="feat-item">
+        <div class="feat-icon">⚡</div>
+        <div>
+          <h4>A single source of truth</h4>
+          <p>When you add work to your Slate calendar we automatically calculate useful insights.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🎛</div>
+        <div>
+          <h4>Intuitive interface</h4>
+          <p>When you add work to your Slate calendar we automatically calculate useful insights.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">∞</div>
+        <div>
+          <h4>Or with rules</h4>
+          <p>When you add work to your Slate calendar we automatically calculate useful insights.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTENTS -->
+<section class="contents">
+  <div class="section-header">
+    <h2>Contents</h2>
+    <p>We focus on ergonomics and meeting you where you work. It's only a keystroke away.</p>
+  </div>
+  <div class="contents-cards">
+    <div class="content-card">
+      <h3>Work</h3>
+      <p>Ever wondered if you're too reliant on a client for work? Slate helps you identify.</p>
+      <button class="btn-primary" style="font-size:12px;padding:9px 22px;">Sign Up</button>
+      <div class="content-card-screen">
+        <div class="ccs-header">
+          <div class="ccs-dot"></div><div class="ccs-dot"></div><div class="ccs-dot"></div>
+        </div>
+        <div class="ccs-body">
+          <div class="ccs-line"></div>
+          <div class="ccs-line" style="background:var(--accent)"></div>
+          <div class="ccs-line"></div>
+          <div class="ccs-line" style="width:50%;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="content-card dark">
+      <h3>Design with real data</h3>
+      <p>Ever wondered if you're too reliant on a client for work? Slate helps you identify.</p>
+      <button class="btn-primary" style="font-size:12px;padding:9px 22px;">Try For Free</button>
+      <div class="content-card-screen">
+        <div class="ccs-header">
+          <div class="ccs-dot"></div><div class="ccs-dot"></div><div class="ccs-dot"></div>
+        </div>
+        <div class="ccs-body">
+          <div class="ccs-line" style="background:#3dd68c;width:70%"></div>
+          <div class="ccs-line" style="background:var(--accent)"></div>
+          <div class="ccs-line"></div>
+          <div class="ccs-line" style="width:50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="section-header">
+    <h2>Gallery</h2>
+    <p>We focus on ergonomics and meeting you where you work. It's only a keystroke away.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item gal-drone"><div class="gallery-placeholder">🚁</div></div>
+    <div class="gal-item gal-tablet"><div class="gallery-placeholder">📱</div></div>
+    <div class="gal-item gal-office"><div class="gallery-placeholder">🏢</div></div>
+    <div class="gal-item gal-screen"><div class="gallery-placeholder">🖥</div></div>
+  </div>
+  <div class="gallery-second" style="margin-top:12px;">
+    <div class="gal-item gal-code"><div class="gallery-placeholder">💻</div></div>
+    <div class="gal-item gal-laptop"><div class="gallery-placeholder">📓</div></div>
+    <div class="gal-item gal-camera"><div class="gallery-placeholder">📷</div></div>
+  </div>
+  <div class="see-more-wrap">
+    <button class="btn-see-more">See more</button>
+  </div>
+</section>
+ 
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="section-header">
+    <h2>Partners</h2>
+    <p>We focus on ergonomics and meeting you where you work. It's only a keystroke away.</p>
+  </div>
+  <div class="partners-logos">
+    <div class="partner-logo logo-apple">🍎</div>
+    <div class="partner-logo logo-tree">🌿</div>
+    <div class="partner-logo logo-android">🤖</div>
+    <div class="partner-logo logo-mountain">⛰</div>
+    <div class="partner-logo logo-airbnb">🏠</div>
+    <div class="partner-logo logo-ibm">IBM</div>
+  </div>
+  <div class="all-partners-wrap">
+    <button class="btn-see-more">All Partners</button>
+  </div>
+</section>
+ 
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <h2>Testimonials</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-author">
+        <div class="testi-avatar av1">C</div>
+        <div>
+          <div class="testi-name">Claire Bell</div>
+          <div class="testi-role">Designer</div>
+        </div>
+      </div>
+      <p class="testi-text">Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-author">
+        <div class="testi-avatar av2">F</div>
+        <div>
+          <div class="testi-name">Francisco Lane</div>
+          <div class="testi-role">Designer</div>
+        </div>
+      </div>
+      <p class="testi-text">Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-author">
+        <div class="testi-avatar av3">R</div>
+        <div>
+          <div class="testi-name">Ralph Fisher</div>
+          <div class="testi-role">Designer</div>
+        </div>
+      </div>
+      <p class="testi-text">Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-author">
+        <div class="testi-avatar av4">J</div>
+        <div>
+          <div class="testi-name">Jorge Murphy</div>
+          <div class="testi-role">Designer</div>
+        </div>
+      </div>
+      <p class="testi-text">Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>OpenType feature and Variable fonts</h2>
+      <button class="btn-primary">Try For Free</button>
+    </div>
+    <div class="cta-screen-preview">
+      <div class="csp-nav">
+        <div class="csp-logo">FIGMA LAND</div>
+        <div class="csp-links">
+          <div class="csp-link"></div><div class="csp-link"></div><div class="csp-link"></div>
+        </div>
+        <div class="csp-btn"></div>
+      </div>
+      <div class="csp-body">
+        <div class="csp-h">Lightning fast prototyping</div>
+        <div class="csp-p">Slate is designed for freelancers who want a simple way to plan their schedule.</div>
+        <div class="csp-mini-btns">
+          <div class="csp-mbtn primary"></div>
+          <div class="csp-mbtn outline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Fingertip</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Examples</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Updates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Examples</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Updates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Examples</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Updates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-contact">
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon">📍</div>
+        7480 Mockingbird Hill undefined
+      </div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon">📞</div>
+        (239) 555-0108
+      </div>
+    </div>
+    <div class="footer-socials">
+      <div class="social-btn">🐦</div>
+      <div class="social-btn">📘</div>
+      <div class="social-btn">💼</div>
+    </div>
+  </div>
+</footer>
+ 
+</body>
+</html>
+
+
+
+

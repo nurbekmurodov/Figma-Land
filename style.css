@@ -1,0 +1,126 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0d0d0d;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --accent: #5b5bd6;
+  --border: #2a2a2a;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: #111;
+}
+
+.nav-logo {
+  font-weight: 700;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.btn-login {
+  border: 1px solid #555;
+  padding: 6px 16px;
+  background: transparent;
+  color: #fff;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  padding: 10px 20px;
+  border: none;
+  color: #fff;
+}
+
+.btn-outline {
+  border: 1px solid #555;
+  padding: 10px 20px;
+  background: transparent;
+  color: #fff;
+}
+
+/* FEATURES */
+.features {
+  padding: 60px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.features-layout {
+  display: flex;
+  gap: 40px;
+}
+
+.features-screen {
+  background: #181818;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.feat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feat-avatar {
+  width: 30px;
+  height: 30px;
+  background: red;
+  border-radius: 50%;
+}
+
+.feat-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+.feat-badge.green {
+  background: green;
+}
+
+.feat-item {
+  display: flex;
+  gap: 10px;
+}
